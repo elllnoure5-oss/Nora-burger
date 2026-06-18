@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noura's Burgers — Casablanca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0D0D0D;
+  --off-black: #1A1A1A;
+  --dark: #2A2A2A;
+  --mid: #6B6B6B;
+  --light: #B8B8B8;
+  --line: #E8E8E8;
+  --bg: #FAFAFA;
+  --white: #FFFFFF;
+  --accent: #C8973A;
+  --accent-light: #F5E9D0;
+  --green: #25D366;
+  --red: #D94040;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',sans-serif;background:var(--white);color:var(--black);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.serif{font-family:'Cormorant Garamond',serif}
+
+/* ── PAGE SYSTEM ── */
+.page{display:none;min-height:100vh;animation:fadeIn 0.4s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  background:rgba(255,255,255,0.92);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--line);
+  transition:background 0.3s;
+}
+.nav-inner{
+  max-width:1100px;margin:0 auto;padding:0 24px;
+  height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.nav-logo{display:flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none}
+.nav-logo-mark{
+  width:40px;height:40px;border-radius:50%;background:var(--black);
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+}
+.nav-logo-text{font-size:15px;font-weight:800;letter-spacing:-0.3px}
+.nav-links{display:flex;align-items:center;gap:6px}
+.nav-link{
+  padding:8px 14px;border-radius:20px;font-size:13px;font-weight:600;
+  color:var(--mid);border:none;background:transparent;cursor:pointer;transition:all 0.2s;
+  text-decoration:none;
+}
+.nav-link:hover{color:var(--black)}
+.nav-link.active{color:var(--black);background:var(--bg)}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.nav-cart-btn{
+  display:flex;align-items:center;gap:8px;padding:9px 16px;background:var(--black);
+  color:var(--white);border:none;border-radius:24px;font-size:13px;font-weight:700;cursor:pointer;
+  transition:all 0.2s;
+}
+.nav-cart-btn:hover{background:var(--dark);transform:translateY(-1px)}
+.cart-badge{
+  background:var(--accent);color:var(--black);width:20px;height:20px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;
+}
+.lang-pill{display:flex;gap:2px;background:var(--bg);border-radius:16px;padding:3px;border:1px solid var(--line)}
+.lang-btn{
+  background:transparent;border:none;padding:5px 10px;border-radius:12px;
+  font-size:11.5px;font-weight:700;cursor:pointer;color:var(--mid);transition:all 0.18s;
+}
+.lang-btn.active{background:var(--black);color:var(--white)}
+.mobile-menu-btn{display:none;background:none;border:none;font-size:22px;cursor:pointer;padding:4px}
+
+/* ── HOME PAGE ── */
+.hero-full{
+  height:100vh;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background-image:url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1600&q=80');
+  background-size:cover;background-position:center;
+  filter:brightness(0.45);
+  transform:scale(1.05);transition:transform 8s ease;
+}
+.hero-bg.loaded{transform:scale(1)}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.5) 70%, rgba(0,0,0,0.8) 100%);
+}
+.hero-content{
+  position:relative;z-index:2;text-align:center;padding:0 24px;max-width:780px;
+}
+.hero-eyebrow{
+  display:inline-block;background:var(--accent);color:var(--black);
+  padding:6px 16px;border-radius:20px;font-size:11.5px;font-weight:800;
+  text-transform:uppercase;letter-spacing:1.5px;margin-bottom:22px;
+}
+.hero-h1{
+  font-size:clamp(42px,8vw,82px);color:var(--white);line-height:1.0;
+  margin-bottom:20px;font-weight:700;
+}
+.hero-h1 em{font-style:italic;color:var(--accent)}
+.hero-sub{
+  color:rgba(255,255,255,0.75);font-size:clamp(15px,2vw,17px);
+  max-width:480px;margin:0 auto 36px;line-height:1.6;font-weight:400;
+}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:14px 28px;
+  border-radius:30px;font-size:14px;font-weight:700;text-decoration:none;
+  transition:all 0.2s;border:none;cursor:pointer;
+}
+.btn-primary{background:var(--white);color:var(--black)}
+.btn-primary:hover{background:var(--accent);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,0.4)}
+.btn-ghost:hover{background:rgba(255,255,255,0.12);transform:translateY(-2px)}
+.btn-dark{background:var(--black);color:var(--white)}
+.btn-dark:hover{background:var(--dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.2)}
+.btn-accent{background:var(--accent);color:var(--black)}
+.btn-accent:hover{background:#b8852e;transform:translateY(-2px)}
+.scroll-hint{
+  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+  color:rgba(255,255,255,0.5);font-size:12px;font-weight:600;letter-spacing:1px;
+  text-align:center;animation:bounce 2s infinite;
+}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-8px)}}
+
+/* FEATURES STRIP */
+.features{padding:64px 24px;background:var(--white)}
+.features-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.feature{text-align:center}
+.feature-icon{
+  width:64px;height:64px;border-radius:20px;background:var(--accent-light);
+  display:flex;align-items:center;justify-content:center;font-size:28px;
+  margin:0 auto 16px;
+}
+.feature-title{font-size:16px;font-weight:800;margin-bottom:8px}
+.feature-desc{font-size:13.5px;color:var(--mid);line-height:1.5}
+
+/* SIGNATURE SECTION */
+.signature{padding:80px 24px;background:var(--bg)}
+.signature-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.signature-img{border-radius:24px;overflow:hidden;aspect-ratio:4/3;position:relative}
+.signature-img img{width:100%;height:100%;object-fit:cover;display:block}
+.signature-img-placeholder{
+  width:100%;height:100%;background:var(--black);display:flex;align-items:center;justify-content:center;font-size:80px;
+}
+.signature-label{
+  font-size:11px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:2px;margin-bottom:14px;
+}
+.signature-h2{font-size:clamp(28px,4vw,42px);font-weight:700;line-height:1.15;margin-bottom:18px}
+.signature-h2 em{font-style:italic;color:var(--accent)}
+.signature-text{font-size:15px;color:var(--mid);line-height:1.65;margin-bottom:28px}
+.signature-stats{display:flex;gap:32px;margin-bottom:32px}
+.stat .num{font-size:28px;font-weight:800;color:var(--black);display:block}
+.stat .label{font-size:11.5px;color:var(--mid);font-weight:600}
+
+/* POPULAR ITEMS (HOME) */
+.popular{padding:80px 24px;background:var(--white)}
+.popular-inner{max-width:1100px;margin:0 auto}
+.section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:40px}
+.section-label{font-size:11px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:2px;margin-bottom:10px}
+.section-h2{font-size:clamp(26px,4vw,38px);font-weight:700;line-height:1.15}
+.popular-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pop-card{border-radius:20px;overflow:hidden;border:1px solid var(--line);cursor:pointer;transition:all 0.25s}
+.pop-card:hover{transform:translateY(-6px);box-shadow:0 20px 48px rgba(0,0,0,0.1);border-color:var(--accent)}
+.pop-card-img{aspect-ratio:4/3;overflow:hidden;position:relative}
+.pop-card-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s}
+.pop-card:hover .pop-card-img img{transform:scale(1.06)}
+.pop-card-img-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:52px}
+.pop-card-body{padding:18px}
+.pop-card-name{font-size:16px;font-weight:800;margin-bottom:4px}
+.pop-card-desc{font-size:12.5px;color:var(--mid);margin-bottom:12px;line-height:1.4}
+.pop-card-footer{display:flex;align-items:center;justify-content:space-between}
+.pop-card-price{font-size:15px;font-weight:800}
+.pop-card-add{
+  width:32px;height:32px;border-radius:50%;background:var(--black);color:var(--white);
+  border:none;display:flex;align-items:center;justify-content:center;
+  font-size:18px;cursor:pointer;transition:all 0.18s;
+}
+.pop-card-add:hover{background:var(--accent);color:var(--black);transform:scale(1.1)}
+
+/* GALLERY STRIP */
+.gallery-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:0;height:280px}
+.gallery-item{overflow:hidden;position:relative;cursor:pointer}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s;filter:brightness(0.85)}
+.gallery-item:hover img{transform:scale(1.08);filter:brightness(1)}
+.gallery-item-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:60px}
+
+/* ── MENU PAGE ── */
+.menu-page{padding-top:68px}
+.menu-hero{
+  background:var(--black);padding:60px 24px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.menu-hero::before{
+  content:'';position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1550547660-d9450f859349?w=1200&q=80') center/cover;
+  opacity:0.25;
+}
+.menu-hero-content{position:relative;z-index:2}
+.menu-hero h1{font-size:clamp(32px,5vw,54px);color:var(--white);font-weight:700;margin-bottom:12px}
+.menu-hero p{color:rgba(255,255,255,0.65);font-size:15px}
+.menu-cats{
+  display:flex;gap:8px;overflow-x:auto;padding:20px 24px;max-width:1100px;
+  margin:0 auto;scrollbar-width:none;
+}
+.menu-cats::-webkit-scrollbar{display:none}
+.menu-cat{
+  flex-shrink:0;padding:10px 20px;border-radius:24px;border:1.5px solid var(--line);
+  background:var(--white);font-size:13px;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;gap:7px;color:var(--black);text-decoration:none;
+  transition:all 0.18s;
+}
+.menu-cat.active{background:var(--black);color:var(--white);border-color:var(--black)}
+.menu-content{max-width:1100px;margin:0 auto;padding:8px 24px 80px}
+.menu-section-title{
+  font-size:28px;font-weight:700;margin:40px 0 20px;padding-bottom:14px;
+  border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;
+}
+.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.menu-card{
+  display:flex;gap:14px;padding:16px;border:1px solid var(--line);border-radius:18px;
+  background:var(--white);transition:all 0.2s;align-items:center;
+}
+.menu-card:hover{border-color:var(--accent);box-shadow:0 6px 24px rgba(200,151,58,0.1)}
+.menu-card-thumb{
+  width:80px;height:80px;border-radius:14px;overflow:hidden;flex-shrink:0;
+  background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:34px;
+}
+.menu-card-thumb img{width:100%;height:100%;object-fit:cover}
+.menu-card-info{flex:1;min-width:0}
+.menu-card-name{font-size:14.5px;font-weight:800;margin-bottom:3px}
+.menu-card-desc{font-size:11.5px;color:var(--mid);line-height:1.4;margin-bottom:8px}
+.menu-card-footer{display:flex;align-items:center;justify-content:space-between}
+.menu-card-price{font-size:14px;font-weight:800}
+.qty-stepper{display:flex;align-items:center;gap:8px}
+.qty-btn{
+  width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);
+  background:var(--white);display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;cursor:pointer;color:var(--black);padding:0;
+  transition:all 0.15s;
+}
+.qty-btn.add{background:var(--black);border-color:var(--black);color:var(--white)}
+.qty-btn:hover{border-color:var(--accent);background:var(--accent);color:var(--black)}
+.qty-val{font-size:14px;font-weight:800;min-width:16px;text-align:center}
+
+/* ── ORDER PAGE ── */
+.order-page{padding-top:68px}
+.order-inner{max-width:780px;margin:0 auto;padding:40px 24px 120px}
+.order-title{font-size:clamp(28px,4vw,40px);font-weight:700;margin-bottom:6px}
+.order-sub{font-size:14px;color:var(--mid);margin-bottom:36px}
+.order-section{margin-bottom:32px}
+.order-section-title{
+  font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:1px;
+  color:var(--mid);margin-bottom:14px;display:flex;align-items:center;gap:8px;
+}
+.order-section-title::after{content:'';flex:1;height:1px;background:var(--line)}
+.cart-empty{text-align:center;padding:40px;color:var(--mid);font-size:14px}
+.cart-empty .icon{font-size:40px;margin-bottom:12px;display:block}
+.order-item{
+  display:flex;align-items:center;gap:14px;padding:14px 0;
+  border-bottom:1px solid var(--line);
+}
+.order-item:last-child{border-bottom:none}
+.order-item-thumb{
+  width:52px;height:52px;border-radius:12px;background:var(--bg);
+  display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;
+}
+.order-item-info{flex:1}
+.order-item-name{font-size:14px;font-weight:700}
+.order-item-price{font-size:13px;color:var(--mid)}
+.order-item-qty{display:flex;align-items:center;gap:8px}
+.order-item-remove{background:none;border:none;color:var(--light);cursor:pointer;font-size:16px;padding:4px;transition:color 0.15s}
+.order-item-remove:hover{color:var(--red)}
+.order-summary{background:var(--bg);border-radius:16px;padding:20px}
+.summary-row{display:flex;justify-content:space-between;font-size:14px;color:var(--mid);padding:5px 0}
+.summary-row.total{font-size:18px;font-weight:800;color:var(--black);border-top:1.5px solid var(--line);margin-top:8px;padding-top:14px}
+
+/* FORM */
+.field-group{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field-group label{font-size:11.5px;font-weight:800;color:var(--mid);text-transform:uppercase;letter-spacing:0.5px}
+.field-group input,
+.field-group select,
+.field-group textarea{
+  width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;
+  font-size:15px;background:var(--white);color:var(--black);font-family:inherit;
+  -webkit-appearance:none;appearance:none;transition:border-color 0.18s;
+}
+.field-group input:focus,
+.field-group select:focus,
+.field-group textarea:focus{outline:none;border-color:var(--black)}
+.field-group input.error,
+.field-group textarea.error{border-color:var(--red);background:#fff8f8}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.radio-row{display:flex;gap:10px}
+.radio-opt{flex:1}
+.radio-opt input{display:none}
+.radio-opt label{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  padding:13px;border:1.5px solid var(--line);border-radius:12px;
+  font-size:13px;font-weight:700;cursor:pointer;background:var(--white);
+  transition:all 0.18s;text-align:center;
+}
+.radio-opt input:checked + label{border-color:var(--black);background:var(--black);color:var(--white)}
+
+.billing-block{display:none;flex-direction:column;gap:0;padding-top:16px;border-top:1px dashed var(--line);margin-top:4px}
+.billing-block.show{display:flex}
+.pay-link-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--green);color:var(--white);padding:14px;border-radius:12px;
+  font-size:14px;font-weight:800;border:none;cursor:pointer;width:100%;margin-top:14px;
+}
+.confirm-btn{
+  width:100%;padding:17px;background:var(--black);color:var(--white);
+  border:none;border-radius:16px;font-size:16px;font-weight:800;cursor:pointer;
+  box-shadow:0 8px 24px rgba(0,0,0,0.2);transition:all 0.2s;margin-top:24px;
+}
+.confirm-btn:hover{background:var(--dark);transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,0.25)}
+
+/* ── CONTACT PAGE ── */
+.contact-page{padding-top:68px}
+.contact-hero{
+  background:var(--black);padding:70px 24px;text-align:center;position:relative;overflow:hidden;
+}
+.contact-hero::before{
+  content:'';position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=80') center/cover;
+  opacity:0.2;
+}
+.contact-hero-content{position:relative;z-index:2}
+.contact-hero h1{font-size:clamp(30px,5vw,52px);color:var(--white);font-weight:700;margin-bottom:12px}
+.contact-hero p{color:rgba(255,255,255,0.6);font-size:15px}
+.contact-inner{max-width:900px;margin:0 auto;padding:60px 24px 80px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.contact-info-title{font-size:24px;font-weight:700;margin-bottom:24px}
+.contact-card{
+  display:flex;align-items:center;gap:16px;padding:18px;border:1px solid var(--line);
+  border-radius:16px;margin-bottom:12px;text-decoration:none;color:var(--black);
+  transition:all 0.2s;
+}
+.contact-card:hover{border-color:var(--accent);transform:translateX(4px);box-shadow:0 4px 20px rgba(0,0,0,0.06)}
+.contact-card .cicon{
+  width:48px;height:48px;border-radius:14px;display:flex;align-items:center;
+  justify-content:center;font-size:22px;flex-shrink:0;
+}
+.contact-card .cicon.call{background:#ffecec}
+.contact-card .cicon.wa{background:#e8fbf0}
+.contact-card .cicon.loc{background:#fff3e0}
+.contact-card-label{font-size:11px;color:var(--mid);font-weight:700;text-transform:uppercase;letter-spacing:0.5px}
+.contact-card-val{font-size:15px;font-weight:700;margin-top:2px}
+.hours-table{width:100%;border-collapse:collapse;margin-top:10px}
+.hours-table td{padding:8px 0;font-size:14px;border-bottom:1px solid var(--line)}
+.hours-table td:last-child{text-align:right;color:var(--mid)}
+.map-placeholder{
+  background:var(--bg);border-radius:20px;height:220px;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  gap:10px;color:var(--mid);margin-top:24px;
+}
+.contact-form-title{font-size:24px;font-weight:700;margin-bottom:24px}
+.contact-submit{
+  width:100%;padding:15px;background:var(--black);color:var(--white);
+  border:none;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer;
+  transition:all 0.2s;font-family:inherit;
+}
+.contact-submit:hover{background:var(--dark);transform:translateY(-2px)}
+
+/* STICKY CART BAR */
+.sticky-cart{
+  position:fixed;bottom:0;left:0;right:0;z-index:400;
+  background:var(--black);padding:14px 24px;
+  display:none;align-items:center;justify-content:center;
+  box-shadow:0 -4px 24px rgba(0,0,0,0.15);
+}
+.sticky-cart.show{display:flex}
+.sticky-cart-inner{max-width:1100px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.sticky-cart-info{color:var(--white)}
+.sticky-cart-count{font-size:11px;color:#aaa;font-weight:600}
+.sticky-cart-total{font-size:17px;font-weight:800}
+.sticky-cart-btn{
+  background:var(--accent);color:var(--black);border:none;padding:12px 24px;
+  border-radius:24px;font-size:14px;font-weight:800;cursor:pointer;
+  display:flex;align-items:center;gap:8px;
+}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(60px);
+  background:var(--black);color:var(--white);padding:13px 24px;border-radius:30px;
+  font-size:13.5px;font-weight:700;z-index:600;transition:all 0.3s;white-space:nowrap;
+  box-shadow:0 4px 24px rgba(0,0,0,0.2);opacity:0;max-width:90vw;text-align:center;
+}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* FOOTER */
+footer{background:var(--black);color:var(--white);padding:48px 24px;text-align:center}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-logo{font-size:22px;font-weight:800;margin-bottom:8px}
+.footer-sub{font-size:13px;color:#666;margin-bottom:24px}
+.footer-links{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+.footer-link{color:#999;font-size:13px;text-decoration:none;cursor:pointer;transition:color 0.2s}
+.footer-link:hover{color:var(--white)}
+.footer-bottom{font-size:12px;color:#555}
+
+/* LANGUAGE */
+body.lang-ar{direction:rtl;text-align:right}
+body.lang-ar .signature-inner{direction:rtl}
+body.lang-ar .contact-card:hover{transform:translateX(-4px)}
+body.lang-fr .ar-text{display:none!important}
+body.lang-ar .fr-text{display:none!important}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .features-inner{grid-template-columns:1fr}
+  .signature-inner{grid-template-columns:1fr}
+  .popular-grid{grid-template-columns:1fr}
+  .gallery-strip{grid-template-columns:repeat(2,1fr);height:240px}
+  .menu-grid{grid-template-columns:1fr}
+  .contact-inner{grid-template-columns:1fr}
+  .row-2{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .mobile-menu-btn{display:block}
+  .hero-btns{flex-direction:column;align-items:center}
+  .section-header{flex-direction:column;align-items:flex-start;gap:12px}
+  .signature-stats{gap:16px}
+}
+</style>
+</head>
+<body class="lang-fr" id="body">
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="goPage('home')">
+      <div class="nav-logo-mark">🍔</div>
+      <div class="nav-logo-text"><span class="fr-text">Noura's Burgers</span><span class="ar-text">نورا برغر</span></div>
+    </div>
+    <div class="nav-links">
+      <button class="nav-link active" onclick="goPage('home')"><span class="fr-text">Accueil</span><span class="ar-text">الرئيسية</span></button>
+      <button class="nav-link" onclick="goPage('menu')"><span class="fr-text">Menu</span><span class="ar-text">القائمة</span></button>
+      <button class="nav-link" onclick="goPage('order')"><span class="fr-text">Commander</span><span class="ar-text">اطلب</span></button>
+      <button class="nav-link" onclick="goPage('contact')"><span class="fr-text">Contact</span><span class="ar-text">تواصل</span></button>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-cart-btn" onclick="goPage('order')">
+        🛒 <span class="fr-text">Panier</span><span class="ar-text">السلة</span>
+        <span class="cart-badge" id="navCartBadge">0</span>
+      </button>
+      <div class="lang-pill">
+        <button class="lang-btn active" onclick="setLang('fr')">FR</button>
+        <button class="lang-btn" onclick="setLang('ar')">ع</button>
+      </div>
+    </div>
+    <button class="mobile-menu-btn" onclick="toggleMobileNav()">☰</button>
+  </div>
+</nav>
+
+<!-- ══════════ HOME PAGE ══════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <div class="hero-full">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="fr-text">🏆 Casablanca · Depuis 2021</span>
+        <span class="ar-text">🏆 الدار البيضاء · منذ 2021</span>
+      </div>
+      <h1 class="hero-h1 serif">
+        <span class="fr-text">La <em>passion</em><br>du burger</span>
+        <span class="ar-text">شغف<br><em>البرغر</em></span>
+      </h1>
+      <p class="hero-sub">
+        <span class="fr-text">Steaks grillés à la minute, pains briochés dorés, recettes maison généreuses — livraison en 25 min.</span>
+        <span class="ar-text">لحم مشوي طازج، خبز بريوش ذهبي، وصفات منزلية سخية — توصيل خلال 25 دقيقة.</span>
+      </p>
+      <div class="hero-btns">
+        <button class="btn btn-primary" onclick="goPage('order')">
+          🛒 <span class="fr-text">Commander maintenant</span><span class="ar-text">اطلب الآن</span>
+        </button>
+        <button class="btn btn-ghost" onclick="goPage('menu')">
+          📋 <span class="fr-text">Voir le menu</span><span class="ar-text">عرض القائمة</span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-hint">↓ SCROLL</div>
+  </div>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="features-inner">
+      <div class="feature">
+        <div class="feature-icon">🔥</div>
+        <div class="feature-title"><span class="fr-text">Grillé minute</span><span class="ar-text">مشوي طازج</span></div>
+        <div class="feature-desc"><span class="fr-text">Chaque burger préparé à la commande, jamais à l'avance.</span><span class="ar-text">كل برغر يُحضّر عند الطلب، ليس مسبقاً.</span></div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🏠</div>
+        <div class="feature-title"><span class="fr-text">Recettes maison</span><span class="ar-text">وصفات منزلية</span></div>
+        <div class="feature-desc"><span class="fr-text">Sauces signature et pains briochés faits sur place chaque jour.</span><span class="ar-text">صلصات خاصة وخبز بريوش يُصنع يومياً في المطبخ.</span></div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-title"><span class="fr-text">Livraison rapide</span><span class="ar-text">توصيل سريع</span></div>
+        <div class="feature-desc"><span class="fr-text">Livraison en 20–30 min dans tout Casablanca.</span><span class="ar-text">توصيل في 20-30 دقيقة في جميع أنحاء الدار البيضاء.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNATURE -->
+  <section class="signature">
+    <div class="signature-inner">
+      <div class="signature-img">
+        <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=800&q=80" alt="Burger Noura's" onerror="this.parentElement.innerHTML='<div class=\'signature-img-placeholder\'>🍔</div>'">
+      </div>
+      <div>
+        <div class="signature-label"><span class="fr-text">Notre histoire</span><span class="ar-text">قصتنا</span></div>
+        <h2 class="signature-h2 serif">
+          <span class="fr-text">Fait avec <em>amour</em>,<br>servi avec fierté</span>
+          <span class="ar-text">مصنوع بـ<em>حب</em>,<br>يُقدَّم بفخر</span>
+        </h2>
+        <p class="signature-text">
+          <span class="fr-text">Noura's Burgers est né d'une passion simple : créer le burger parfait. Chaque ingrédient est sélectionné avec soin, chaque recette testée des dizaines de fois. Le résultat ? Un burger dont vous vous souviendrez.</span>
+          <span class="ar-text">وُلد نورا برغر من شغف بسيط: صنع البرغر المثالي. كل مكوّن يُختار بعناية، وكل وصفة تُجرَّب عشرات المرات. النتيجة؟ برغر لن تنساه.</span>
+        </p>
+        <div class="signature-stats">
+          <div class="stat"><span class="num">4.8★</span><span class="label"><span class="fr-text">Note moyenne</span><span class="ar-text">التقييم</span></span></div>
+          <div class="stat"><span class="num">500+</span><span class="label"><span class="fr-text">Clients/mois</span><span class="ar-text">عميل/شهر</span></span></div>
+          <div class="stat"><span class="num">3 ans</span><span class="label"><span class="fr-text">D'expérience</span><span class="ar-text">من الخبرة</span></span></div>
+        </div>
+        <button class="btn btn-dark" onclick="goPage('menu')">
+          <span class="fr-text">Découvrir le menu →</span><span class="ar-text">استكشف القائمة →</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- POPULAR -->
+  <section class="popular">
+    <div class="popular-inner">
+      <div class="section-header">
+        <div>
+          <div class="section-label"><span class="fr-text">Les incontournables</span><span class="ar-text">الأكثر طلباً</span></div>
+          <h2 class="section-h2 serif"><span class="fr-text">Nos best-sellers</span><span class="ar-text">الأكثر مبيعاً</span></h2>
+        </div>
+        <button class="btn btn-dark" onclick="goPage('menu')"><span class="fr-text">Tout voir</span><span class="ar-text">عرض الكل</span></button>
+      </div>
+      <div class="popular-grid">
+        <div class="pop-card" onclick="addToCartById('pizza',1);showToast('✓ Cheese Deluxe ajouté!')">
+          <div class="pop-card-img">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80" alt="Cheese Deluxe" onerror="this.parentElement.innerHTML='<div class=\'pop-card-img-ph\'>🍔</div>'">
+          </div>
+          <div class="pop-card-body">
+            <div class="pop-card-name">Cheese Deluxe</div>
+            <div class="pop-card-desc"><span class="fr-text">Double cheddar, sauce maison, oignons caramélisés</span><span class="ar-text">شيدر مضاعف، صلصة خاصة، بصل مكرمل</span></div>
+            <div class="pop-card-footer">
+              <div class="pop-card-price">45 MAD</div>
+              <button class="pop-card-add">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="pop-card" onclick="addToCartById('pizza',2);showToast('✓ Double Smash ajouté!')">
+          <div class="pop-card-img">
+            <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=600&q=80" alt="Double Smash" onerror="this.parentElement.innerHTML='<div class=\'pop-card-img-ph\'>🍔</div>'">
+          </div>
+          <div class="pop-card-body">
+            <div class="pop-card-name">Double Smash</div>
+            <div class="pop-card-desc"><span class="fr-text">Deux steaks smashés, bacon, cheddar fondu</span><span class="ar-text">قطعتان لحم مهروس، بيكون، شيدر ذائب</span></div>
+            <div class="pop-card-footer">
+              <div class="pop-card-price">52 MAD</div>
+              <button class="pop-card-add">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="pop-card" onclick="addToCartById('tacos',0);showToast('✓ Tacos Classique ajouté!')">
+          <div class="pop-card-img">
+            <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&q=80" alt="Tacos" onerror="this.parentElement.innerHTML='<div class=\'pop-card-img-ph\'>🌮</div>'">
+          </div>
+          <div class="pop-card-body">
+            <div class="pop-card-name">Tacos Classique</div>
+            <div class="pop-card-desc"><span class="fr-text">Viande hachée, frites, sauce fromagère</span><span class="ar-text">لحم مفروم، بطاطا، صلصة جبن</span></div>
+            <div class="pop-card-footer">
+              <div class="pop-card-price">32 MAD</div>
+              <button class="pop-card-add">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <div class="gallery-strip">
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=600&q=80" alt="" onerror="this.parentElement.innerHTML='<div class=\'gallery-item-ph\'>🍔</div>'"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=600&q=80" alt="" onerror="this.parentElement.innerHTML='<div class=\'gallery-item-ph\'>🌮</div>'"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600&q=80" alt="" onerror="this.parentElement.innerHTML='<div class=\'gallery-item-ph\'>🥤</div>'"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80" alt="" onerror="this.parentElement.innerHTML='<div class=\'gallery-item-ph\'>🍰</div>'"></div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">🍔 <span class="fr-text">Noura's Burgers</span><span class="ar-text">نورا برغر</span></div>
+      <div class="footer-sub"><span class="fr-text">Grillé minute · Fait maison · Casablanca</span><span class="ar-text">مشوي طازج · صنع منزلي · الدار البيضاء</span></div>
+      <div class="footer-links">
+        <span class="footer-link" onclick="goPage('home')"><span class="fr-text">Accueil</span><span class="ar-text">الرئيسية</span></span>
+        <span class="footer-link" onclick="goPage('menu')"><span class="fr-text">Menu</span><span class="ar-text">القائمة</span></span>
+        <span class="footer-link" onclick="goPage('order')"><span class="fr-text">Commander</span><span class="ar-text">اطلب</span></span>
+        <span class="footer-link" onclick="goPage('contact')"><span class="fr-text">Contact</span><span class="ar-text">تواصل</span></span>
+      </div>
+      <div class="footer-bottom">© 2024 Noura's Burgers — +212 621 792 352</div>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════ MENU PAGE ══════════ -->
+<div class="page" id="page-menu">
+  <div class="menu-page">
+    <div class="menu-hero">
+      <div class="menu-hero-content">
+        <div class="hero-eyebrow" style="margin-bottom:14px"><span class="fr-text">Fait maison chaque jour</span><span class="ar-text">صنع منزلي يومياً</span></div>
+        <h1 class="serif"><span class="fr-text">Notre Menu</span><span class="ar-text">قائمتنا</span></h1>
+        <p><span class="fr-text">Tous les prix en Dirham Marocain (MAD)</span><span class="ar-text">جميع الأسعار بالدرهم المغربي</span></p>
+      </div>
+    </div>
+    <div class="menu-cats">
+      <a class="menu-cat active" href="#msec-pizza">🍔 <span class="fr-text">Burgers</span><span class="ar-text">برغر</span></a>
+      <a class="menu-cat" href="#msec-tacos">🌮 <span class="fr-text">Tacos</span><span class="ar-text">تاكوس</span></a>
+      <a class="menu-cat" href="#msec-sandwich">🥪 <span class="fr-text">Sandwichs</span><span class="ar-text">ساندويش</span></a>
+      <a class="menu-cat" href="#msec-dessert">🍰 <span class="fr-text">Desserts</span><span class="ar-text">حلويات</span></a>
+    </div>
+    <div class="menu-content">
+      <div class="menu-section-title" id="msec-pizza">🍔 <span class="fr-text">Burgers</span><span class="ar-text">برغر</span></div>
+      <div class="menu-grid" id="menu-pizza-grid"></div>
+      <div class="menu-section-title" id="msec-tacos">🌮 <span class="fr-text">Tacos</span><span class="ar-text">تاكوس</span></div>
+      <div class="menu-grid" id="menu-tacos-grid"></div>
+      <div class="menu-section-title" id="msec-sandwich">🥪 <span class="fr-text">Sandwichs</span><span class="ar-text">ساندويش</span></div>
+      <div class="menu-grid" id="menu-sandwich-grid"></div>
+      <div class="menu-section-title" id="msec-dessert">🍰 <span class="fr-text">Desserts</span><span class="ar-text">حلويات</span></div>
+      <div class="menu-grid" id="menu-dessert-grid"></div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">🍔 Noura's Burgers</div>
+      <div class="footer-bottom">© 2024 Noura's Burgers — +212 621 792 352</div>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════ ORDER PAGE ══════════ -->
+<div class="page" id="page-order">
+  <div class="order-page">
+    <div class="order-inner">
+      <h1 class="order-title serif"><span class="fr-text">Votre commande</span><span class="ar-text">طلبك</span></h1>
+      <p class="order-sub"><span class="fr-text">Vérifiez votre panier et complétez vos informations.</span><span class="ar-text">تحقق من سلتك وأكمل معلوماتك.</span></p>
+
+      <div class="order-section">
+        <div class="order-section-title"><span class="fr-text">🛒 Panier</span><span class="ar-text">🛒 السلة</span></div>
+        <div id="orderCartLines">
+          <div class="cart-empty"><span class="icon">🛒</span><span class="fr-text">Votre panier est vide — ajoutez des articles depuis le menu.</span><span class="ar-text">سلتك فارغة — أضف عناصر من القائمة.</span></div>
+        </div>
+      </div>
+
+      <div id="orderSummaryBlock" style="display:none">
+        <div class="order-summary">
+          <div class="summary-row"><span class="fr-text">Sous-total</span><span class="ar-text">المجموع الفرعي</span><span id="oSubtotal">0 MAD</span></div>
+          <div class="summary-row"><span class="fr-text">Livraison</span><span class="ar-text">التوصيل</span><span id="oDeliveryFee">15 MAD</span></div>
+          <div class="summary-row total"><span class="fr-text">Total</span><span class="ar-text">الإجمالي</span><span id="oTotal">0 MAD</span></div>
+        </div>
+      </div>
+
+      <div class="order-section" style="margin-top:28px">
+        <div class="order-section-title"><span class="fr-text">👤 Vos informations</span><span class="ar-text">👤 معلوماتك</span></div>
+        <div class="row-2">
+          <div class="field-group">
+            <label><span class="fr-text">Nom complet</span><span class="ar-text">الاسم الكامل</span></label>
+            <input type="text" id="custName" placeholder="Jean Dupont">
+          </div>
+          <div class="field-group">
+            <label><span class="fr-text">Téléphone</span><span class="ar-text">الهاتف</span></label>
+            <input type="tel" id="custPhone" placeholder="+212 6 00 00 00 00">
+          </div>
+        </div>
+        <div class="field-group">
+          <label><span class="fr-text">Mode de réception</span><span class="ar-text">طريقة الاستلام</span></label>
+          <div class="radio-row">
+            <div class="radio-opt"><input type="radio" name="delivery" id="rdDel" value="delivery" checked><label for="rdDel">🛵 <span class="fr-text">Livraison</span><span class="ar-text">توصيل</span></label></div>
+            <div class="radio-opt"><input type="radio" name="delivery" id="rdPick" value="pickup"><label for="rdPick">🏃 <span class="fr-text">À emporter</span><span class="ar-text">استلام</span></label></div>
+          </div>
+        </div>
+        <div class="field-group" id="addressBlock">
+          <label><span class="fr-text">Adresse de livraison</span><span class="ar-text">عنوان التوصيل</span></label>
+          <input type="text" id="custAddress" placeholder="Quartier, rue, ville...">
+        </div>
+      </div>
+
+      <div class="order-section">
+        <div class="order-section-title"><span class="fr-text">💳 Paiement</span><span class="ar-text">💳 الدفع</span></div>
+        <div class="radio-row" style="flex-wrap:wrap">
+          <div class="radio-opt"><input type="radio" name="payment" id="payCash" value="cash" checked><label for="payCash">💵 <span class="fr-text">Espèces</span><span class="ar-text">نقداً</span></label></div>
+          <div class="radio-opt"><input type="radio" name="payment" id="payCard" value="card"><label for="payCard">💳 <span class="fr-text">Carte</span><span class="ar-text">بطاقة</span></label></div>
+          <div class="radio-opt"><input type="radio" name="payment" id="payOnline" value="online"><label for="payOnline">📱 <span class="fr-text">En ligne</span><span class="ar-text">إلكتروني</span></label></div>
+        </div>
+        <div class="billing-block" id="billingBlock">
+          <div class="row-2" style="margin-top:16px">
+            <div class="field-group"><label>Email</label><input type="email" placeholder="jean@email.com"></div>
+            <div class="field-group"><label><span class="fr-text">Ville</span><span class="ar-text">المدينة</span></label><input type="text" placeholder="Casablanca"></div>
+          </div>
+          <div class="field-group"><label><span class="fr-text">Adresse de facturation</span><span class="ar-text">عنوان الفاتورة</span></label><input type="text" placeholder="Adresse complète..."></div>
+          <button class="pay-link-btn">🔗 <span class="fr-text">Payer en ligne</span><span class="ar-text">الدفع الإلكتروني</span></button>
+        </div>
+      </div>
+
+      <div class="order-section">
+        <div class="order-section-title"><span class="fr-text">📝 Remarques</span><span class="ar-text">📝 ملاحظات</span></div>
+        <div class="field-group">
+          <textarea id="orderNotes" rows="3" placeholder="Allergies, instructions... / حساسية، تعليمات خاصة..."></textarea>
+        </div>
+      </div>
+
+      <button class="confirm-btn" onclick="submitOrder()">
+        📦 <span class="fr-text">Confirmer la commande</span><span class="ar-text">تأكيد الطلب</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CONTACT PAGE ══════════ -->
+<div class="page" id="page-contact">
+  <div class="contact-page">
+    <div class="contact-hero">
+      <div class="contact-hero-content">
+        <h1 class="serif"><span class="fr-text">Contactez-nous</span><span class="ar-text">تواصل معنا</span></h1>
+        <p><span class="fr-text">Nous sommes là pour vous — commandez, appelez, écrivez.</span><span class="ar-text">نحن هنا من أجلك — اطلب، اتصل، أو اكتب.</span></p>
+      </div>
+    </div>
+    <div class="contact-inner">
+      <div>
+        <h2 class="contact-info-title serif"><span class="fr-text">Nos coordonnées</span><span class="ar-text">بياناتنا</span></h2>
+        <a href="tel:+212621792352" class="contact-card">
+          <div class="cicon call">📞</div>
+          <div><div class="contact-card-label"><span class="fr-text">Téléphone</span><span class="ar-text">الهاتف</span></div><div class="contact-card-val">+212 621 792 352</div></div>
+        </a>
+        <a href="https://wa.me/212621792352" target="_blank" class="contact-card">
+          <div class="cicon wa">💬</div>
+          <div><div class="contact-card-label">WhatsApp</div><div class="contact-card-val">+212 621 792 352</div></div>
+        </a>
+        <div class="contact-card">
+          <div class="cicon loc">📍</div>
+          <div><div class="contact-card-label"><span class="fr-text">Adresse</span><span class="ar-text">العنوان</span></div><div class="contact-card-val"><span class="fr-text">Casablanca, Maroc</span><span class="ar-text">الدار البيضاء، المغرب</span></div></div>
+        </div>
+        <div style="margin-top:28px">
+          <h3 style="font-size:16px;font-weight:800;margin-bottom:12px"><span class="fr-text">Horaires d'ouverture</span><span class="ar-text">أوقات العمل</span></h3>
+          <table class="hours-table">
+            <tr><td><span class="fr-text">Lun – Ven</span><span class="ar-text">الاثنين – الجمعة</span></td><td>11:00 – 23:00</td></tr>
+            <tr><td><span class="fr-text">Sam – Dim</span><span class="ar-text">السبت – الأحد</span></td><td>11:00 – 00:00</td></tr>
+          </table>
+        </div>
+        <div class="map-placeholder">
+          <span style="font-size:32px">📍</span>
+          <span style="font-size:13px"><span class="fr-text">Casablanca, Maroc</span><span class="ar-text">الدار البيضاء، المغرب</span></span>
+        </div>
+      </div>
+      <div>
+        <h2 class="contact-form-title serif"><span class="fr-text">Envoyer un message</span><span class="ar-text">أرسل رسالة</span></h2>
+        <div class="field-group"><label><span class="fr-text">Nom</span><span class="ar-text">الاسم</span></label><input type="text" placeholder="Votre nom"></div>
+        <div class="field-group"><label><span class="fr-text">Téléphone</span><span class="ar-text">الهاتف</span></label><input type="tel" placeholder="+212 6 00 00 00 00"></div>
+        <div class="field-group"><label><span class="fr-text">Message</span><span class="ar-text">الرسالة</span></label><textarea rows="5" placeholder="Votre message..."></textarea></div>
+        <button class="contact-submit" onclick="showToast('✓ Message envoyé!')"><span class="fr-text">Envoyer →</span><span class="ar-text">إرسال →</span></button>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">🍔 Noura's Burgers</div>
+      <div class="footer-bottom">© 2024 Noura's Burgers — +212 621 792 352</div>
+    </div>
+  </footer>
+</div>
+
+<!-- STICKY CART -->
+<div class="sticky-cart" id="stickyCart">
+  <div class="sticky-cart-inner">
+    <div class="sticky-cart-info">
+      <div class="sticky-cart-count" id="sCartCount">0 article</div>
+      <div class="sticky-cart-total" id="sCartTotal">0 MAD</div>
+    </div>
+    <button class="sticky-cart-btn" onclick="goPage('order')">
+      🛒 <span class="fr-text">Voir le panier</span><span class="ar-text">عرض السلة</span>
+    </button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── DATA ───
+const MENU = {
+  pizza:[
+    {fr:'Classic Beef',ar:'كلاسيك بيف',desc_fr:'Steak de bœuf, cheddar, salade, tomate',desc_ar:'لحم بقري، شيدر، خس، طماطم',price:38,img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200&q=70'},
+    {fr:'Cheese Deluxe',ar:'تشيز ديلوكس',desc_fr:'Double cheddar, sauce maison, oignons caramélisés',desc_ar:'شيدر مضاعف، صلصة خاصة، بصل مكرمل',price:45,img:'https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=200&q=70'},
+    {fr:'Double Smash',ar:'دابل سماش',desc_fr:'Deux steaks smashés, bacon, cheddar fondu',desc_ar:'قطعتان مهروستان، بيكون، شيدر ذائب',price:52,img:'https://images.unsplash.com/photo-1550547660-d9450f859349?w=200&q=70'},
+    {fr:'Chicken Crispy',ar:'دجاج كريسبي',desc_fr:'Poulet pané croustillant, sauce épicée',desc_ar:'دجاج مقرمش، صلصة حارة',price:40,img:''},
+    {fr:'Veggie',ar:'نباتي',desc_fr:'Galette de légumes, avocat, roquette',desc_ar:'برغر خضار، أفوكادو، جرجير',price:36,img:''},
+    {fr:'Spicy Jalapeño',ar:'جالابينيو حار',desc_fr:'Steak épicé, jalapeños, sauce sriracha',desc_ar:'لحم حار، جالابينيو، صلصة سريراتشا',price:44,img:''}
+  ],
+  tacos:[
+    {fr:'Tacos Classique',ar:'تاكوس كلاسيكي',desc_fr:'Viande hachée, frites, sauce fromagère',desc_ar:'لحم مفروم، بطاطا، صلصة جبن',price:32,img:'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=200&q=70'},
+    {fr:'Tacos Poulet',ar:'تاكوس دجاج',desc_fr:'Poulet grillé, frites, sauce algérienne',desc_ar:'دجاج مشوي، بطاطا، صلصة جزائرية',price:34,img:''},
+    {fr:'Tacos Mixte',ar:'تاكوس مكسط',desc_fr:'Poulet + viande hachée, double sauce',desc_ar:'دجاج + لحم مفروم، صلصة مضاعفة',price:38,img:''}
+  ],
+  sandwich:[
+    {fr:'Club Sandwich',ar:'كلوب ساندويش',desc_fr:'Poulet, œuf, salade, mayo',desc_ar:'دجاج، بيضة، خس، مايونيز',price:30,img:'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=200&q=70'},
+    {fr:'Kefta',ar:'كفتة',desc_fr:'Brochette kefta, oignons, harissa',desc_ar:'كفتة مشوية، بصل، هريسة',price:28,img:''},
+    {fr:'Merguez',ar:'مرقز',desc_fr:'Merguez grillée, frites, sauce piquante',desc_ar:'مرقز مشوي، بطاطا، صلصة حارة',price:27,img:''}
+  ],
+  dessert:[
+    {fr:'Tiramisu',ar:'تيراميسو',desc_fr:'Recette maison, cacao amer',desc_ar:'وصفة منزلية، كاكاو',price:22,img:'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=200&q=70'},
+    {fr:'Makroud',ar:'مقروض',desc_fr:'Semoule, dattes, miel',desc_ar:'سميد، تمر، عسل',price:15,img:''},
+    {fr:'Glace',ar:'آيس كريم',desc_fr:'Vanille, chocolat ou fraise',desc_ar:'فانيليا، شوكولا أو فراولة',price:18,img:''}
+  ]
+};
+const ICONS={pizza:'🍔',tacos:'🌮',sandwich:'🥪',dessert:'🍰'};
+const cart={};
+let currentLang='fr';
+let currentPage='home';
+
+// ─── NAVIGATION ───
+function goPage(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  const linkMap={home:0,menu:1,order:2,contact:3};
+  const links=document.querySelectorAll('.nav-link');
+  if(links[linkMap[page]]) links[linkMap[page]].classList.add('active');
+  currentPage=page;
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(page==='menu') renderMenuGrids();
+  if(page==='order') renderOrderPage();
+  // hide sticky cart on order page
+  updateStickyCart();
+}
+
+function toggleMobileNav(){
+  // simple toggle show nav links on mobile
+  const nl=document.querySelector('.nav-links');
+  nl.style.display=nl.style.display==='flex'?'none':'flex';
+}
+
+// ─── LANGUAGE ───
+function setLang(lang){
+  currentLang=lang;
+  document.getElementById('body').className='lang-'+lang;
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.lang-btn').forEach(b=>{if(b.textContent.trim()===(lang==='fr'?'FR':'ع')) b.classList.add('active');});
+  renderMenuGrids();
+  renderOrderPage();
+  updateStickyCart();
+}
+
+// ─── CART ───
+function cartCount(){return Object.values(cart).reduce((s,c)=>s+c.qty,0)}
+function cartSubtotal(){return Object.values(cart).reduce((s,c)=>s+c.qty*MENU[c.type][c.idx].price,0)}
+function deliveryFee(){
+  const v=document.querySelector('input[name="delivery"]:checked');
+  return(!v||v.value==='delivery')?15:0;
+}
+
+function changeQty(key,type,idx,delta){
+  if(!cart[key]) cart[key]={qty:0,type,idx};
+  cart[key].qty=Math.max(0,cart[key].qty+delta);
+  if(cart[key].qty===0) delete cart[key];
+  updateStickyCart();
+  updateNavBadge();
+  if(currentPage==='menu') renderMenuGrids();
+  if(currentPage==='order') renderOrderPage();
+}
+
+function addToCartById(type,idx){
+  const key=`${type}-${idx}`;
+  if(!cart[key]) cart[key]={qty:0,type,idx};
+  cart[key].qty++;
+  updateStickyCart();
+  updateNavBadge();
+}
+
+function updateNavBadge(){
+  const c=cartCount();
+  document.getElementById('navCartBadge').textContent=c;
+}
+
+function updateStickyCart(){
+  const count=cartCount();
+  const sub=cartSubtotal();
+  const sc=document.getElementById('stickyCart');
+  sc.classList.toggle('show',count>0 && currentPage!=='order');
+  document.getElementById('sCartCount').textContent=currentLang==='ar'?`${count} عنصر`:`${count} article${count>1?'s':''}`;
+  document.getElementById('sCartTotal').textContent=`${sub} MAD`;
+  updateNavBadge();
+}
+
+// ─── MENU GRIDS ───
+function renderMenuGrids(){
+  Object.keys(MENU).forEach(type=>{
+    const grid=document.getElementById(`menu-${type}-grid`);
+    if(!grid) return;
+    grid.innerHTML='';
+    MENU[type].forEach((item,idx)=>{
+      const key=`${type}-${idx}`;
+      const qty=cart[key]?.qty||0;
+      const name=currentLang==='ar'?item.ar:item.fr;
+      const desc=currentLang==='ar'?item.desc_ar:item.desc_fr;
+      const icon=ICONS[type];
+      const card=document.createElement('div');
+      card.className='menu-card';
+      card.innerHTML=`
+        <div class="menu-card-thumb">
+          ${item.img?`<img src="${item.img}" alt="${name}" onerror="this.parentElement.innerHTML='${icon}'">`:`<span>${icon}</span>`}
+        </div>
+        <div class="menu-card-info">
+          <div class="menu-card-name">${name}</div>
+          <div class="menu-card-desc">${desc}</div>
+          <div class="menu-card-footer">
+            <div class="menu-card-price">${item.price} MAD</div>
+            <div class="qty-stepper">
+              ${qty>0?`<button class="qty-btn" onclick="changeQty('${key}','${type}',${idx},-1)" type="button">−</button><span class="qty-val">${qty}</span>`:''}
+              <button class="qty-btn add" onclick="changeQty('${key}','${type}',${idx},1)" type="button">+</button>
+            </div>
+          </div>
+        </div>`;
+      grid.appendChild(card);
+    });
+  });
+}
+
+// ─── ORDER PAGE ───
+function renderOrderPage(){
+  const lines=document.getElementById('orderCartLines');
+  const summaryBlock=document.getElementById('orderSummaryBlock');
+  const count=cartCount();
+  const sub=cartSubtotal();
+  const fee=deliveryFee();
+  if(count===0){
+    lines.innerHTML=`<div class="cart-empty"><span class="icon">🛒</span><span class="${currentLang==='ar'?'ar':'fr'}-text">${currentLang==='ar'?'سلتك فارغة — أضف عناصر من القائمة.':'Votre panier est vide — ajoutez des articles depuis le menu.'}</span></div>`;
+    summaryBlock.style.display='none';
+    return;
+  }
+  lines.innerHTML='';
+  summaryBlock.style.display='block';
+  Object.values(cart).forEach(c=>{
+    const item=MENU[c.type][c.idx];
+    const key=`${c.type}-${c.idx}`;
+    const name=currentLang==='ar'?item.ar:item.fr;
+    const icon=ICONS[c.type];
+    const row=document.createElement('div');
+    row.className='order-item';
+    row.innerHTML=`
+      <div class="order-item-thumb">${icon}</div>
+      <div class="order-item-info">
+        <div class="order-item-name">${name}</div>
+        <div class="order-item-price">${item.price} MAD / ${currentLang==='ar'?'قطعة':'unité'}</div>
+      </div>
+      <div class="order-item-qty">
+        <button class="qty-btn" onclick="changeQty('${key}','${c.type}',${c.idx},-1)" type="button">−</button>
+        <span class="qty-val">${c.qty}</span>
+        <button class="qty-btn add" onclick="changeQty('${key}','${c.type}',${c.idx},1)" type="button">+</button>
+      </div>
+      <div style="font-size:14px;font-weight:800;min-width:60px;text-align:right">${c.qty*item.price} MAD</div>
+      <button class="order-item-remove" onclick="removeFromCart('${key}')" type="button">✕</button>`;
+    lines.appendChild(row);
+  });
+  document.getElementById('oSubtotal').textContent=`${sub} MAD`;
+  document.getElementById('oDeliveryFee').textContent=`${fee} MAD`;
+  document.getElementById('oTotal').textContent=`${sub+fee} MAD`;
+}
+
+function removeFromCart(key){
+  delete cart[key];
+  renderOrderPage();
+  updateStickyCart();
+}
+
+// ─── DELIVERY / PAYMENT TOGGLES ───
+document.querySelectorAll('input[name="delivery"]').forEach(r=>r.addEventListener('change',()=>{
+  const v=document.querySelector('input[name="delivery"]:checked').value;
+  document.getElementById('addressBlock').style.display=v==='delivery'?'block':'none';
+  renderOrderPage();
+}));
+document.querySelectorAll('input[name="payment"]').forEach(r=>r.addEventListener('change',()=>{
+  const v=document.querySelector('input[name="payment"]:checked').value;
+  document.getElementById('billingBlock').classList.toggle('show',v==='card'||v==='online');
+}));
+
+// ─── SUBMIT ───
+function submitOrder(){
+  const name=document.getElementById('custName');
+  const phone=document.getElementById('custPhone');
+  const addr=document.getElementById('custAddress');
+  const delVal=document.querySelector('input[name="delivery"]:checked').value;
+  [name,phone,addr].forEach(el=>el.classList.remove('error'));
+  if(cartCount()===0){showToast('⚠️ '+( currentLang==='ar'?'السلة فارغة':'Panier vide'));return}
+  let err=false;
+  if(!name.value.trim()){name.classList.add('error');err=true}
+  if(!phone.value.trim()){phone.classList.add('error');err=true}
+  if(delVal==='delivery'&&!addr.value.trim()){addr.classList.add('error');err=true}
+  if(err){showToast('⚠️ '+(currentLang==='ar'?'يرجى ملء الحقول المطلوبة':'Champs requis manquants'));return}
+  showToast('✅ '+(currentLang==='ar'?'تم إرسال طلبك!':'Commande envoyée!'));
+  // clear cart
+  Object.keys(cart).forEach(k=>delete cart[k]);
+  setTimeout(()=>goPage('home'),1800);
+}
+
+// ─── TOAST ───
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ─── HERO BG ANIMATION ───
+window.addEventListener('DOMContentLoaded',()=>{
+  setTimeout(()=>document.getElementById('heroBg')?.classList.add('loaded'),100);
+  renderMenuGrids();
+  updateStickyCart();
+  document.getElementById('addressBlock').style.display='block';
+});
+</script>
+</body>
+</html>
